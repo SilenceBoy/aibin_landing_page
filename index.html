@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- 首帧前确定主题，避免闪烁：优先用户选择，否则跟随系统 -->
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var s = localStorage.getItem('binge-theme');
+        t = s === 'light' || s === 'dark' ? s : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f1ece3');
+    })();
+  </script>
+  <style>html,body{background:#0e0d0b}html[data-theme=light],html[data-theme=light] body{background:#f1ece3}</style>
 
   <!-- SEO Meta Tags -->
   <title>Bin哥｜AI应用落地与解决方案顾问</title>

@@ -1,90 +1,130 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { MotionConfig, motion, useScroll } from 'framer-motion'
+import { useCallback, useEffect, useState } from 'react'
+import About from '../components/About/About'
+import Capabilities from '../components/Capabilities/Capabilities'
+import Contact from '../components/Contact/Contact'
+import Cooperation from '../components/Cooperation/Cooperation'
+import Credentials from '../components/Credentials/Credentials'
+import Cursor from '../components/Cursor/Cursor'
+import Footer from '../components/Footer/Footer'
 import Header from '../components/Header/Header'
 import Hero from '../components/Hero/Hero'
-import Outcome from '../components/Outcome/Outcome'
-import HardProof from '../components/HardProof/HardProof'
-import ProjectMetrics from '../components/ProjectMetrics/ProjectMetrics'
-import Certifications from '../components/Certifications/Certifications'
-import CaseHighlights from '../components/CaseHighlights/CaseHighlights'
-import WaysToCollaborate from '../components/WaysToCollaborate/WaysToCollaborate'
-import Process from '../components/Process/Process'
-import ContactCTA from '../components/ContactCTA/ContactCTA'
-import Footer from '../components/Footer/Footer'
-import { useScrollObserver } from '../hooks/useScrollObserver'
-import wxgzhImg from '../assets/wxgzh.JPG'
-import xhsImg from '../assets/xhs.JPG'
+import Leap from '../components/Leap/Leap'
+import Preloader from '../components/Preloader/Preloader'
+import Problems from '../components/Problems/Problems'
+import QrModal from '../components/QrModal/QrModal'
+import Work from '../components/Work/Work'
+import { navigationItems } from '../content/homeContent.js'
+import type { QrKind } from '../content/homeContent'
+import { IntroContext, useFinePointer, useReducedMotion } from '../lib/hooks'
+import { initSmoothScroll } from '../lib/scroll'
+import { initThemeSync } from '../lib/theme'
 
-function HomePage() {
-    useScrollObserver()
-    const [activeModal, setActiveModal] = useState<'gzh' | 'xhs' | null>(null)
+const INTRO_KEY = 'binge-intro-seen'
+const NAV_IDS = navigationItems.map((n) => n.href.slice(1))
 
-    return (
-        <div className="min-h-screen pt-16">
-            <Header />
-            <Hero />
-            <Outcome />
-            <HardProof />
-            <CaseHighlights />
-            <ProjectMetrics />
-            <Certifications />
-            <WaysToCollaborate />
-            <Process />
-            <ContactCTA onOpenModal={(type) => setActiveModal(type)} />
-            <Footer onOpenModal={(type) => setActiveModal(type)} />
-
-            {/* 扫码联系弹窗 */}
-            <AnimatePresence>
-                {activeModal && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-                        onClick={() => setActiveModal(null)}
-                    >
-                        <motion.div
-                            initial={{ scale: 0.95, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.95, opacity: 0 }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-sm rounded-2xl overflow-hidden p-6 text-center shadow-2xl"
-                            style={{ backgroundColor: 'var(--card)', color: 'var(--card-foreground)' }}
-                        >
-                            <button
-                                onClick={() => setActiveModal(null)}
-                                className="absolute right-4 top-4 p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                                aria-label="关闭弹窗"
-                                style={{ color: 'var(--foreground)' }}
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
-                            
-                            <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--foreground)' }}>
-                                {activeModal === 'gzh' && '关注微信公众号'}
-                                {activeModal === 'xhs' && '关注我的小红书'}
-                            </h3>
-                            
-                            <div className="h-4" />
-                            
-                            <div className="flex justify-center mb-2">
-                                <img 
-                                    src={
-                                        activeModal === 'gzh' ? wxgzhImg :
-                                        xhsImg
-                                    } 
-                                    alt="二维码" 
-                                    className="max-h-[50vh] object-contain rounded-lg border shadow-sm"
-                                    style={{ borderColor: 'var(--border)' }}
-                                />
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    )
+function shouldPlayIntro() {
+  if (typeof window === 'undefined') return false
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  if (window.location.hash) return false
+  try {
+    return !window.sessionStorage.getItem(INTRO_KEY)
+  } catch {
+    return true
+  }
 }
 
-export default HomePage
+/** 给导航标记当前所在章节 */
+function useSectionWatcher() {
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const probe = window.innerHeight * 0.5
+      let current = ''
+      for (const id of NAV_IDS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= probe) current = id
+      }
+      setActive((prev) => (prev === current ? prev : current))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+  return active
+}
+
+export default function HomePage() {
+  const reduced = useReducedMotion()
+  const fine = useFinePointer()
+  const [playIntro] = useState(shouldPlayIntro)
+  const [introDone, setIntroDone] = useState(!playIntro)
+  const [preloaderMounted, setPreloaderMounted] = useState(playIntro)
+  const [qr, setQr] = useState<QrKind | null>(null)
+  const active = useSectionWatcher()
+  const { scrollYProgress } = useScroll()
+
+  useEffect(() => initSmoothScroll(), [])
+  useEffect(() => initThemeSync(), [])
+
+  useEffect(() => {
+    // 带锚点打开页面时，等布局稳定后再定位
+    if (!window.location.hash) return
+    const id = window.location.hash
+    const t = setTimeout(() => document.querySelector(id)?.scrollIntoView(), 120)
+    return () => clearTimeout(t)
+  }, [])
+
+  const closeQr = useCallback(() => setQr(null), [])
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <IntroContext.Provider value={introDone}>
+        {preloaderMounted && (
+          <Preloader
+            onExitStart={() => {
+              setIntroDone(true)
+              try {
+                window.sessionStorage.setItem(INTRO_KEY, '1')
+              } catch {
+                // 隐私模式下无法写入时忽略，下次再播一次开场即可
+              }
+            }}
+            onDone={() => setPreloaderMounted(false)}
+          />
+        )}
+
+        {fine && !reduced && <Cursor />}
+        <div className="grain" aria-hidden />
+        <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden />
+
+        <Header active={active} visible={introDone} />
+
+        <main>
+          <Hero />
+          <About />
+          <Problems />
+          <Capabilities />
+          <Leap />
+          <Work onOpenQr={setQr} />
+          <Credentials />
+          <Cooperation />
+          <Contact onOpenQr={setQr} />
+        </main>
+        <Footer onOpenQr={setQr} />
+
+        <QrModal kind={qr} onClose={closeQr} />
+      </IntroContext.Provider>
+    </MotionConfig>
+  )
+}

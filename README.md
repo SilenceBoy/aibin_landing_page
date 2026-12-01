@@ -1,165 +1,110 @@
 # Bin哥个人门面 Landing Page
 
-这是 Bin哥的个人主页，用于展示 AI 应用实践、AI 全栈落地、内容增长和多模态商业表达能力。页面核心目标不是做单一的 AI 写真展示，而是作为个人门面，让访问者快速理解：
+这是 Bin哥的个人主页，用于展示 AI 应用实践、AI 全栈落地、内容增长和多模态商业表达能力。页面核心目标是作为个人门面，让访问者快速理解：
 
 - 我是谁
 - 我能解决什么问题
 - 我有哪些可验证的能力和项目经验
 - 可以通过哪些方式合作
 
-当前视觉方向是「高级专业档案 + 艺术化项目索引」：暖白纸面、杂志感中文标题、低调铜色强调、圆形身份照、高级静物背景和案例配图。
+当前视觉方向（v2.0）是「**跃迁 · 墨与光**」：以个人品牌词「AI 跃迁」为母题——电子在能级之间跃迁。提供墨色（深色）与纸色（浅色）两套主题，由右上角按钮切换（首次访问跟随系统，之后记住选择），唯一的强调色是琥珀光。详见 [doc/内容修改 v2.0.md](doc/内容修改%20v2.0.md)。
 
 ## 技术栈
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+- React 19 + TypeScript + Vite
+- Tailwind CSS（布局）+ 自定义 CSS 设计令牌（`src/index.css`）
+- Framer Motion（入场、滚动联动）
+- Lenis（顺滑滚动）
+- Canvas 2D（首屏轨道场、能力字形粒子，均为手写引擎，无 WebGL 依赖）
+- Fontsource 自托管字体：思源宋体 Noto Serif SC、Instrument Serif、Geist、Geist Mono（不依赖 Google Fonts，中国大陆可正常加载）
 
 ## 本地运行
 
-### 环境要求
-
-- Node.js 18 或更高版本
-- npm
-
-### 安装依赖
+需要 Node.js 18+ 与 npm。
 
 ```sh
 npm install
-```
-
-### 启动开发服务
-
-```sh
 npm run dev
 ```
 
-默认访问地址：
-
-```text
-http://localhost:5173
-```
-
-如果需要指定本机地址和端口：
-
-```sh
-npm run dev -- --host 127.0.0.1 --port 5173
-```
+默认访问地址：`http://localhost:5173`
 
 ## 常用命令
 
 ```sh
-npm test
-npm run lint
-npm run build
-npm run preview
+npm test        # 首页内容配置测试
+npm run lint    # ESLint
+npm run build   # TypeScript 编译 + 生产构建
+npm run preview # 预览生产构建
 ```
 
-- `npm test`：运行首页内容配置测试
-- `npm run lint`：运行 ESLint
-- `npm run build`：TypeScript 编译并生成生产构建
-- `npm run preview`：预览生产构建
+## 页面结构
+
+| 顺序 | 章节 | 锚点 | 标志性效果 |
+|---|---|---|---|
+| 0 | 开场 | — | 0000 → 8000 小时计数，幕布上掀（每个会话只播一次） |
+| 1 | 首屏 | `#top` | 人像抠图 + 前后双层 canvas 轨道，电子周期性「跃迁」 |
+| 2 | 关于我 | `#about` | 自述随滚动逐字点亮 |
+| 3 | 解决问题 | `#problems` | 指针聚光卡片 + 打字机式回答 |
+| 4 | 能力模块 | `#capabilities` | 粘性粒子字形「思 · 造 · 传 · 象」随滚动重组 |
+| 5 | 硬指标 | `#proof` | 三组工程数据 → 「跃迁」节点 → 发光的 AI 原生大卡片 |
+| 6 | 成果作品 | `#portfolio` | 整行反相 + 跟随指针的预览图 |
+| 7 | 专业认证 | `#credentials` | 旋转环形印章 |
+| 8 | 合作方式 | `#cooperation` | 三张阶梯式「能级」卡片，最高能级反相 |
+| 9 | 联系我 | `#contact` | 磁吸圆形 CTA + 轨道 |
+| 10 | 页脚 | — | 北京时间时钟、巨幅署名 |
+
+右上角的半圆按钮切换墨 / 纸主题：支持 View Transitions 的浏览器里，新主题会从按钮处以圆形扩散揭示；首屏轨道与能力粒子各有一套深浅配色。
 
 ## 项目结构
 
 ```text
-/
-├── public/
-│   ├── og-image.png
-│   ├── robots.txt
-│   └── sitemap.xml
-├── src/
-│   ├── assets/
-│   │   ├── generated/                 # 首屏背景与案例配图
-│   │   ├── hero-profile2.jpg           # 首页圆形身份照
-│   │   ├── wx.JPG
-│   │   ├── wxgzh.JPG
-│   │   └── xhs.JPG
-│   ├── components/
-│   │   ├── CaseHighlights/
-│   │   ├── ContactCTA/
-│   │   ├── Footer/
-│   │   ├── HardProof/
-│   │   ├── Header/
-│   │   ├── Hero/
-│   │   ├── Outcome/
-│   │   ├── Process/
-│   │   ├── ProjectMetrics/
-│   │   └── WaysToCollaborate/
-│   ├── content/
-│   │   ├── homeContent.d.ts
-│   │   └── homeContent.js              # 首页核心内容与链接配置
-│   ├── hooks/
-│   ├── pages/
-│   ├── App.tsx
-│   ├── index.css                       # 全局视觉系统与页面样式
-│   └── main.tsx
-├── tests/
-│   └── homeContent.test.mjs
-├── index.html
-├── package.json
-└── README.md
+src/
+├── assets/
+│   ├── optimized/            # 页面实际使用的 WebP（人像抠图、案例配图）
+│   ├── generated/            # 案例配图原始 PNG（已不直接引用）
+│   ├── wxgzh.JPG / xhs.JPG   # 公众号 / 小红书二维码
+├── components/
+│   ├── ui/                   # Reveal / Magnetic / CountUp / OrbitEmblem 等通用件
+│   ├── Preloader/ Cursor/ Header/ Hero/ About/ Problems/
+│   ├── Capabilities/ Leap/ Work/ Credentials/ Cooperation/ Contact/ Footer/ QrModal/
+├── content/
+│   ├── homeContent.js        # 首页全部文案、数字、链接（唯一内容来源）
+│   └── homeContent.d.ts
+├── lib/
+│   ├── orbitField.ts         # 首屏轨道场引擎
+│   ├── glyphField.ts         # 粒子字形引擎
+│   ├── scroll.ts             # Lenis 顺滑滚动、可嵌套滚动锁
+│   ├── theme.ts              # 墨 / 纸主题：读写、跟随系统、圆形揭示切换
+│   └── hooks.ts
+├── pages/HomePage.tsx        # 章节编排、导航高亮
+├── index.css                 # 设计令牌与全局样式
+└── main.tsx
 ```
 
 ## 内容维护
 
-首页主要文案、链接和模块配置集中在：
+**改文案、数字、链接只改 `src/content/homeContent.js`**，组件里不写死文字。常见入口：
 
-```text
-src/content/homeContent.js
-```
-
-常见维护入口：
-
-- `heroConfig`：首屏标题、副标题、描述、CTA 和指标
-- `portfolioConfig`：成果作品和案例卡片内容
-- `cooperationConfig`：合作方式
-- `contactConfig`：联系方式
-- `notionLinks`：外部站点链接
-
-如只改文案和链接，优先修改 `homeContent.js`，不要直接在组件里散落改文字。
-
-## 视觉资产
-
-新增高级视觉资产位于：
-
-```text
-src/assets/generated/
-```
-
-当前包含：
-
-- `hero-premium-background.png`：首屏右侧高级背景
-- `case-product-website.png`：产品 / 网站案例配图
-- `case-knowledge-methodology.png`：知识资产 / 方法论案例配图
-- `case-content-operations.png`：内容运营与影响力案例配图
-- `case-commercial-visual.png`：多模态商业表达案例配图
-
-这些图片用于表达项目能力和商业审美，不用于把主页定位成 AI 写真作品页。
+- `heroConfig.titleLines`：首屏标题的断行（拼起来需与 `title` 一致，测试会校验）
+- `introConfig.statement` / `highlights`：「关于我」滚动点亮的自述与强调片段
+- `capabilityConfig.items[].glyph`：能力模块的粒子汉字（必须是单个字）
+- `metricsConfig`：硬指标；`era: 'AI'` 的那组会被渲染为「跃迁」之后的发光大卡片
+- `portfolioConfig.categories[].qr`：设为 `gzh` / `xhs` 时点击弹出对应二维码
+- `credentialsConfig`、`cooperationConfig`、`audienceConfig`、`contactConfig`、`socialConfig`、`siteLinks`
 
 ## 设计原则
 
 - 保留核心内容，不为了视觉效果改动个人定位
-- 首屏以专业可信为主，人像只作为身份锚点
-- 案例区使用与描述匹配的代表性配图
-- 避免科技风、霓虹、蓝紫渐变、赛博感和过强的工具站气质
-- 优先使用留白、字体、细线、暖色材质和真实图片建立高级感
+- 一个母题贯穿全站：轨道、能级、跃迁；不堆砌无关特效
+- 色彩克制：墨、纸、琥珀三色；避免霓虹、蓝紫渐变与赛博感
+- 动效服务叙事，并完整支持「减少动态效果」：关闭开场、顺滑滚动、粒子动画与主题揭示动画
+- 性能：canvas 离屏即暂停、DPR 上限 2；图片全部 WebP；中文字体按 unicode-range 分片按需加载
 
 ## 部署
-
-生成生产构建：
 
 ```sh
 npm run build
 ```
 
-构建产物会输出到：
-
-```text
-dist/
-```
-
-可将 `dist` 部署到 Vercel、Netlify、静态服务器或其他托管平台。
+构建产物输出到 `dist/`，可部署到 Vercel、Netlify 或任意静态托管。`dist/assets` 中有大量字体分片文件，浏览器只会下载页面实际用到的字形所在分片。
