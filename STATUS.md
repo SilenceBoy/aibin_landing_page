@@ -9,6 +9,7 @@
 
 | 任务 | 负责人 | 状态 | 进度 | 最近更新 | 下一步 |
 |---|---|---|---:|---|---|
+| [TASK-20261202-start-script](tasks/TASK-20261202-start-script.md) 本地启动脚本 | Codex | 已完成 | 100% | 2026-12-02 | 按需运行 ./start.sh |
 | [TASK-20261202-visual-redesign](tasks/TASK-20261202-visual-redesign.md) 个人站视觉重构 v2.0「跃迁 · 墨与光」 | Claude Code | 待验收 | 95% | 2026-12-02 | 用户本地验收；确认新增自述措辞；提交并发布 |
 | [TASK-20261031-profile-update](tasks/TASK-20261031-profile-update.md) 个人介绍与经历数据更新 | Codex | 已完成 | 100% | 2026-10-31 | 合并 main 并同步远程；线上部署待确认 |
 | [TASK-20260916-case-link-ai-vision](tasks/TASK-20260916-case-link-ai-vision.md) 「产品 / 网站」案例链接改为 ai-vision（含副标题、页脚、JSON-LD） | Claude Code | 已完成 | 100% | 2026-09-16 03:17 | 待决定是否合并 main 发布生产 |
