@@ -20,7 +20,7 @@ function RotatingSeal({ count }: { count: number }) {
         <circle cx="100" cy="100" r="96" fill="none" stroke="var(--line)" strokeDasharray="1 5" />
       </svg>
       <div className="text-center">
-        <span className="font-display block text-6xl leading-none" style={{ color: 'var(--accent)' }}>
+        <span className="font-display block text-6xl leading-none" style={{ color: 'var(--ai)', textShadow: '0 0 30px color-mix(in srgb, var(--ai) 40%, transparent)' }}>
           {count}
         </span>
         <span className="mt-1 block text-xs" style={{ color: 'var(--dim)' }}>
@@ -41,18 +41,18 @@ export default function Credentials() {
             <SectionLabel index="06" zh={credentialsConfig.title} en="Credentials" />
             <RevealLines
               lines={['被大厂与第三方', '验证过的能力']}
-              className="mt-8 font-serif-cn font-semibold leading-[1.22] text-[2rem] sm:text-[2.6rem] md:text-[2.8rem] xl:text-[3.4rem]"
+              className="mt-8 font-serif-cn font-bold leading-[1.22] text-[2rem] sm:text-[2.6rem] md:text-[2.8rem] xl:text-[3.4rem]"
             />
             <h2 id="credentials-title" className="sr-only">
               {credentialsConfig.title}
             </h2>
 
             <FadeIn delay={0.15} className="mt-10">
-              <div className="rounded-2xl border p-7 md:p-8" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
-                <p className="eyebrow" style={{ color: 'var(--accent)' }}>
+              <div className="fr fr-hu p-7 md:p-8">
+                <p className="eyebrow font-bold" style={{ color: 'var(--hu)' }}>
                   {background.label}
                 </p>
-                <p className="mt-4 font-serif-cn text-[1.5rem] font-semibold leading-[1.4] md:text-[1.75rem]">{background.title}</p>
+                <p className="mt-4 font-serif-cn text-[1.5rem] font-bold leading-[1.4] md:text-[1.75rem]">{background.title}</p>
                 <p className="mt-3 text-sm leading-[1.9]" style={{ color: 'var(--dim)' }}>
                   {background.description}
                 </p>
@@ -81,17 +81,17 @@ export default function Credentials() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <p className="eyebrow normal-case tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
+                      <p className="eyebrow font-bold normal-case tracking-[0.16em]" style={{ color: 'var(--ai)' }}>
                         {c.tag}
                       </p>
-                      <p className="cert-name mt-2 font-serif-cn text-[1.2rem] font-semibold leading-[1.5] md:text-[1.4rem]">{c.name}</p>
+                      <p className="cert-name mt-2 font-serif-cn text-[1.2rem] font-bold leading-[1.5] md:text-[1.4rem]">{c.name}</p>
                       <p className="mt-2 text-sm leading-[1.85]" style={{ color: 'var(--dim)' }}>
                         {c.description}
                       </p>
                     </div>
                     <span
                       className="cert-seal hidden h-14 w-14 place-items-center self-center rounded-full border text-[0.62rem] font-mono tracking-[0.1em] md:grid"
-                      style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                      style={{ borderColor: 'var(--ai-line)', color: 'var(--ai)', boxShadow: '0 0 24px -6px var(--ai)' }}
                       aria-hidden
                     >
                       认证

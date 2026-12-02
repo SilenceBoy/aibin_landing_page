@@ -44,11 +44,15 @@ export default function Capabilities() {
 
     const ro = new ResizeObserver(() => engine.resize())
     ro.observe(canvas)
+    // 思源宋体异步到达后，用真正的字形重新采样
+    const onFonts = () => engine.resample()
+    document.fonts?.addEventListener('loadingdone', onFonts)
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? engine.start() : engine.stop()))
     io.observe(canvas)
 
     return () => {
       disposed = true
+      document.fonts?.removeEventListener('loadingdone', onFonts)
       ro.disconnect()
       io.disconnect()
       engine.destroy()
@@ -87,7 +91,7 @@ export default function Capabilities() {
             <SectionLabel index="03" zh="能力模块" en="Capabilities" />
             <RevealLines
               lines={['思 · 造 · 传 · 象', capabilityConfig.title]}
-              className="mt-8 font-serif-cn font-semibold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
+              className="mt-8 font-serif-cn font-bold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
             />
             <h2 id="capabilities-title" className="sr-only">
               {capabilityConfig.title}
@@ -104,8 +108,7 @@ export default function Capabilities() {
           {/* 粘性的粒子字形舞台 */}
           <div
             ref={stageRef}
-            className="sticky top-0 z-10 -mx-[var(--gutter)] h-[48svh] px-[var(--gutter)] lg:col-span-6 lg:mx-0 lg:h-[100svh] lg:self-start lg:px-0"
-            style={{ background: 'linear-gradient(180deg, var(--bg) 86%, transparent)' }}
+            className="sticky top-0 z-10 -mx-[var(--gutter)] h-[48svh] bg-[linear-gradient(180deg,var(--bg)_86%,transparent)] px-[var(--gutter)] lg:col-span-6 lg:mx-0 lg:h-[100svh] lg:self-start lg:bg-none lg:px-0"
           >
             <div className="relative flex h-full items-center justify-center pb-6 pt-16 lg:py-[12svh]">
               <div className="relative h-full w-full max-w-[640px]">
@@ -121,10 +124,10 @@ export default function Capabilities() {
                 />
                 {/* 取景框角标 */}
                 {['left-0 top-0 border-l border-t', 'right-0 top-0 border-r border-t', 'left-0 bottom-0 border-l border-b', 'right-0 bottom-0 border-r border-b'].map((c) => (
-                  <span key={c} className={`pointer-events-none absolute h-4 w-4 ${c}`} style={{ borderColor: 'var(--faint)' }} />
+                  <span key={c} className={`pointer-events-none absolute h-4 w-4 ${c}`} style={{ borderColor: 'var(--ai)' }} />
                 ))}
                 <div className="pointer-events-none absolute left-4 top-3 eyebrow lg:left-5 lg:top-4">
-                  <span style={{ color: 'var(--accent)' }}>0{active + 1}</span> / 0{items.length}
+                  <span className="font-bold" style={{ color: 'var(--ai)' }}>0{active + 1}</span> / 0{items.length}
                 </div>
                 <motion.div
                   key={current.glyph}
@@ -162,11 +165,11 @@ export default function Capabilities() {
                 style={{ opacity: i === active ? 1 : 0.22 }}
               >
                 <div className="flex items-center gap-3 eyebrow">
-                  <span style={{ color: 'var(--accent)' }}>能力 0{i + 1}</span>
+                  <span className="font-bold" style={{ color: 'var(--ai)' }}>能力 0{i + 1}</span>
                   <span className="h-px w-8" style={{ background: 'var(--line)' }} />
                   <span>{item.metric}</span>
                 </div>
-                <h3 className="mt-6 font-serif-cn text-[1.85rem] font-semibold leading-[1.3] md:text-[2.5rem]">
+                <h3 className="mt-6 font-serif-cn text-[1.85rem] font-bold leading-[1.3] md:text-[2.5rem]">
                   {item.title}
                 </h3>
                 <p className="mt-5 max-w-[34rem] leading-[1.95]" style={{ color: 'var(--dim)' }}>
@@ -187,7 +190,7 @@ export default function Capabilities() {
                 <ul className="mt-8 space-y-2.5">
                   {item.bulletPoints.map((b) => (
                     <li key={b} className="flex gap-3 text-[0.95rem] leading-[1.8]" style={{ color: 'var(--dim)' }}>
-                      <span className="mt-[0.9em] h-px w-3 flex-none" style={{ background: 'var(--accent)' }} />
+                      <span className="mt-[0.62em] h-2 w-2 flex-none rotate-45 border" style={{ borderColor: 'var(--ai)' }} />
                       {b}
                     </li>
                   ))}

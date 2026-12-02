@@ -42,6 +42,8 @@ export const heroConfig = {
   /** 首屏标题的断行方式（拼起来应与 title 一致） */
   titleLines: ['把 AI 变成', '学习力、生产力', '和实际结果'],
   subtitle: 'Bin哥｜AI应用落地与解决方案顾问',
+  /** 首屏「从 → 到」流动箭头 */
+  journey: { from: '千万级交易系统', to: 'AI 原生工作方式' },
   description:
     '10余年软件研发经验，7年技术管理经验，累计8000+小时AI深度研究与实践，专注 AI 应用落地、AI 多模态生成、AI 协作编程与个人效率提升。',
   primaryButtonText: '查看我的成果',

@@ -22,7 +22,7 @@ export default function Leap() {
             <SectionLabel index="04" zh="硬指标" en="Proof of work" />
             <RevealLines
               lines={['从千万级交易系统，', '到 AI 原生工作方式']}
-              className="mt-8 font-serif-cn font-semibold leading-[1.18] text-[2rem] sm:text-[2.8rem] md:text-[3.4rem] lg:text-[4rem]"
+              className="mt-8 font-serif-cn font-bold leading-[1.18] text-[2rem] sm:text-[2.8rem] md:text-[3.4rem] lg:text-[4rem]"
             />
             <h2 id="proof-title" className="sr-only">
               {metricsConfig.title}
@@ -40,35 +40,32 @@ export default function Leap() {
           <span>工程 · 规模化交付</span>
           <span>E1 — E{engineering.length}</span>
         </FadeIn>
-        <div
-          className="mt-4 grid gap-px overflow-hidden rounded-[1.25rem] border md:grid-cols-3"
-          style={{ borderColor: 'var(--line)', background: 'var(--line)' }}
-        >
+        <div className="mt-4 grid gap-4 md:grid-cols-3 md:gap-5">
           {engineering.map((g, i) => {
             const [lead, ...rest] = g.values
             return (
-              <div key={g.title} style={{ background: 'var(--bg)' }}>
-                <FadeIn delay={i * 0.1} y={30} className="flex h-full flex-col p-7 md:p-8 lg:p-10">
+              <FadeIn key={g.title} delay={i * 0.1} y={30} className="h-full">
+                <div className="fr fr-hover flex h-full flex-col p-7 md:p-7 lg:p-9">
                   <div className="flex items-center justify-between eyebrow">
                     <span>
                       E{i + 1} · {g.context}
                     </span>
-                    <span style={{ color: 'var(--accent)' }}>0{i + 1}</span>
+                    <span className="font-bold" style={{ color: 'var(--ai)' }}>0{i + 1}</span>
                   </div>
                   <p className="mt-8 font-serif-cn text-lg md:mt-10">{g.title}</p>
                   <CountUp
                     value={lead.value}
                     duration={2.2}
-                    className="mt-3 block font-display leading-[0.86] tracking-[-0.02em] text-[4.6rem] md:text-[3.8rem] lg:text-[5.8rem] xl:text-[7rem]"
+                    className="mt-3 block font-display leading-[0.9] text-[4rem] md:text-[3.2rem] lg:text-[4.6rem] xl:text-[5.6rem]"
                   />
                   <p className="mt-3 text-sm" style={{ color: 'var(--dim)' }}>
                     {lead.label}
                   </p>
                   <div className="mt-auto pt-10">
-                    <div className="flex flex-wrap gap-x-8 gap-y-4 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
+                    <div className="flex flex-wrap gap-x-8 gap-y-4 border-t pt-6" style={{ borderColor: 'var(--line-2)' }}>
                       {rest.map((v) => (
                         <div key={v.label}>
-                          <CountUp value={v.value} className="font-display text-[2rem] leading-none md:text-[2.3rem]" />
+                          <CountUp value={v.value} className="font-display text-[1.8rem] leading-none md:text-[2rem]" />
                           <p className="mt-1.5 text-xs" style={{ color: 'var(--dim)' }}>
                             {v.label}
                           </p>
@@ -76,31 +73,33 @@ export default function Leap() {
                       ))}
                     </div>
                   </div>
-                </FadeIn>
-              </div>
+                </div>
+              </FadeIn>
             )
           })}
         </div>
 
         {/* 跃迁节点 */}
         <div className="flex flex-col items-center py-8 md:py-10" aria-hidden>
-          <span className="h-12 w-px md:h-16" style={{ background: 'linear-gradient(180deg, transparent, var(--line))' }} />
+          <span className="h-12 w-px md:h-16" style={{ background: 'linear-gradient(180deg, transparent, var(--line-2))' }} />
           <FadeIn y={10}>
-            <div className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border" style={{ borderColor: 'var(--accent)' }}>
-              <span className="absolute inset-[-7px] rounded-full border border-dashed spin-slow" style={{ borderColor: 'var(--line)' }} />
-              <span className="font-serif-cn text-lg" style={{ color: 'var(--accent)' }}>
+            <div
+              className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full border"
+              style={{ borderColor: 'var(--hu-line)', background: 'var(--hu-dim)', boxShadow: '0 0 40px -8px var(--hu)' }}
+            >
+              <span className="absolute inset-[-8px] rounded-full border border-dashed spin-slow" style={{ borderColor: 'var(--line-2)' }} />
+              <span className="font-serif-cn text-lg font-bold" style={{ color: 'var(--hu)' }}>
                 跃迁
               </span>
             </div>
           </FadeIn>
-          <span className="leap-rail h-16 w-px md:h-20" style={{ background: 'linear-gradient(180deg, var(--line), var(--accent))' }} />
+          <span className="leap-rail h-16 w-px md:h-20" style={{ background: 'linear-gradient(180deg, var(--line-2), var(--ai))' }} />
         </div>
 
         {/* AI 原生 */}
         {ai && (
           <motion.div
-            className="ai-card relative overflow-hidden rounded-[1.75rem] border p-7 sm:p-10 md:p-14"
-            style={{ borderColor: 'var(--line)' }}
+            className="fr fr-ai fr-lit ai-card relative overflow-hidden p-7 sm:p-10 md:p-14"
             initial={{ opacity: 0, y: 40, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: '0px 0px -12% 0px' }}
@@ -109,8 +108,8 @@ export default function Leap() {
             <div className="grid gap-10 md:grid-cols-12 md:items-center">
               <div className="md:col-span-7">
                 <div className="flex flex-wrap items-center gap-3 eyebrow">
-                  <span style={{ color: 'var(--accent)' }}>E∞ · 04</span>
-                  <span className="h-px w-8" style={{ background: 'var(--line)' }} />
+                  <span className="font-bold" style={{ color: 'var(--ai)' }}>E∞ · 04</span>
+                  <span className="h-px w-8" style={{ background: 'var(--line-2)' }} />
                   <span className="normal-case tracking-[0.16em]" style={{ color: 'var(--fg)' }}>
                     {ai.title}
                   </span>
@@ -118,15 +117,15 @@ export default function Leap() {
                 <CountUp
                   value={ai.values[0].value}
                   duration={2.4}
-                  className="ai-number mt-8 block font-display leading-[0.84] tracking-[-0.02em] text-[6rem] sm:text-[8rem] md:text-[9rem] lg:text-[11.5rem]"
+                  className="ai-number mt-8 block font-display leading-[0.88] text-[5rem] sm:text-[7rem] md:text-[8rem] lg:text-[10rem]"
                 />
-                <p className="mt-4 font-serif-cn text-xl md:text-2xl" style={{ color: 'var(--accent)' }}>
+                <p className="mt-4 font-serif-cn text-xl font-bold md:text-2xl" style={{ color: 'var(--ai)' }}>
                   {ai.values[0].label}
                 </p>
                 <div className="mt-10 flex flex-wrap items-end gap-x-12 gap-y-6">
                   {ai.values.slice(1).map((v) => (
                     <div key={v.label}>
-                      <CountUp value={v.value} className="font-display text-[2.6rem] leading-none md:text-[3.2rem]" />
+                      <CountUp value={v.value} className="font-display text-[2.3rem] leading-none md:text-[2.8rem]" />
                       <p className="mt-2 text-xs" style={{ color: 'var(--dim)' }}>
                         {v.label}
                       </p>
@@ -134,7 +133,7 @@ export default function Leap() {
                   ))}
                   <div className="flex flex-wrap gap-2">
                     {ai.context.split('/').map((m) => (
-                      <span key={m} className="chip">
+                      <span key={m} className="chip chip-ai">
                         {m.trim()}
                       </span>
                     ))}

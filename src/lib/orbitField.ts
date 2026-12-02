@@ -78,10 +78,10 @@ interface Palette {
   glowMode: GlobalCompositeOperation
 }
 
-/** 墨色：在暗处发光；纸色：像一张铜版雕刻的轨道图 */
+/** 夜：电子是青色（AI），跃迁时变琥珀（人的判断）；昼：像一张蓝图上的轨道示意 */
 const PALETTES: Record<'dark' | 'light', Palette> = {
-  dark: { line: '239,233,223', warm: '255,190,118', hot: '255,222,170', lineAlpha: 1, glowAlpha: 1, glowMode: 'lighter' },
-  light: { line: '24,20,15', warm: '176,92,28', hot: '206,120,40', lineAlpha: 1.25, glowAlpha: 0.55, glowMode: 'source-over' },
+  dark: { line: '211,220,242', warm: '92,200,255', hot: '255,181,71', lineAlpha: 1, glowAlpha: 1, glowMode: 'lighter' },
+  light: { line: '20,32,64', warm: '10,111,168', hot: '160,92,12', lineAlpha: 1.25, glowAlpha: 0.55, glowMode: 'source-over' },
 }
 
 const ORBITS: OrbitDef[] = [
@@ -216,11 +216,11 @@ export class OrbitField {
   private applyPalette(theme: 'dark' | 'light') {
     this.pal = PALETTES[theme]
     if (theme === 'dark') {
-      this.warmSprite = makeGlowSprite('255,196,120')
-      this.hotSprite = makeGlowSprite('255,236,205')
+      this.warmSprite = makeGlowSprite('120,212,255')
+      this.hotSprite = makeGlowSprite('255,214,150')
     } else {
-      this.warmSprite = makeGlowSprite('196,110,40')
-      this.hotSprite = makeGlowSprite('226,140,60')
+      this.warmSprite = makeGlowSprite('30,130,190')
+      this.hotSprite = makeGlowSprite('200,125,40')
     }
   }
 

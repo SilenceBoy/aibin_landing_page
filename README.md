@@ -7,7 +7,7 @@
 - 我有哪些可验证的能力和项目经验
 - 可以通过哪些方式合作
 
-当前视觉方向（v2.0）是「**跃迁 · 墨与光**」：以个人品牌词「AI 跃迁」为母题——电子在能级之间跃迁。提供墨色（深色）与纸色（浅色）两套主题，由右上角按钮切换（首次访问跟随系统，之后记住选择），唯一的强调色是琥珀光。详见 [doc/内容修改 v2.0.md](doc/内容修改%20v2.0.md)。
+当前视觉方向（v2.1）是「**跃迁 · 夜空 HUD**」：与课件《公司 AI 基础认知》同一套视觉语言——深夜蓝底色、随章节变色的大气光、全站漂浮的 Token 粒子场、带定位角标的 HUD 面板；青色代表 AI，琥珀代表人的判断与结果。母题仍是品牌词「AI 跃迁」：电子在能级之间跃迁。默认夜色主题，右上角可切换昼色并记住选择。详见 [doc/内容修改 v2.0.md](doc/内容修改%20v2.0.md)。
 
 ## 技术栈
 
@@ -16,7 +16,7 @@
 - Framer Motion（入场、滚动联动）
 - Lenis（顺滑滚动）
 - Canvas 2D（首屏轨道场、能力字形粒子，均为手写引擎，无 WebGL 依赖）
-- Fontsource 自托管字体：思源宋体 Noto Serif SC、Instrument Serif、Geist、Geist Mono（不依赖 Google Fonts，中国大陆可正常加载）
+- Fontsource 自托管字体：思源宋体 Noto Serif SC（400 / 700 / 900，异步加载）、Geist、JetBrains Mono（不依赖 Google Fonts，中国大陆可正常加载）
 
 ## 本地运行
 
@@ -43,7 +43,7 @@ npm run preview # 预览生产构建
 | 顺序 | 章节 | 锚点 | 标志性效果 |
 |---|---|---|---|
 | 0 | 开场 | — | 0000 → 8000 小时计数，幕布上掀（每个会话只播一次） |
-| 1 | 首屏 | `#top` | 人像抠图 + 前后双层 canvas 轨道，电子周期性「跃迁」 |
+| 1 | 首屏 | `#top` | 圆形头像是琥珀色的轨道中心（课件「你」那一页），前后双层 canvas 轨道，电子周期性「跃迁」；四个能力标签环绕 |
 | 2 | 关于我 | `#about` | 自述随滚动逐字点亮 |
 | 3 | 解决问题 | `#problems` | 指针聚光卡片 + 打字机式回答 |
 | 4 | 能力模块 | `#capabilities` | 粘性粒子字形「思 · 造 · 传 · 象」随滚动重组 |
@@ -54,18 +54,21 @@ npm run preview # 预览生产构建
 | 9 | 联系我 | `#contact` | 磁吸圆形 CTA + 轨道 |
 | 10 | 页脚 | — | 北京时间时钟、巨幅署名 |
 
-右上角的半圆按钮切换墨 / 纸主题：支持 View Transitions 的浏览器里，新主题会从按钮处以圆形扩散揭示；首屏轨道与能力粒子各有一套深浅配色。
+全站背景（`Backdrop`）三层：大气光（每个章节一组颜色，`html[data-section]`）→ Token 粒子场（问题区聚成「？」，联系区聚成「✓」）→ 暗角；底部是分段章节进度条（`ChapterBar`）。
+
+右上角的半圆按钮切换夜 / 昼主题：支持 View Transitions 的浏览器里，新主题会从按钮处以圆形扩散揭示；三块 canvas（粒子场、首屏轨道、能力粒子）各有一套深浅配色。
 
 ## 项目结构
 
 ```text
 src/
 ├── assets/
-│   ├── optimized/            # 页面实际使用的 WebP（人像抠图、案例配图）
+│   ├── optimized/            # 页面实际使用的 WebP（首屏头像、案例配图）
 │   ├── generated/            # 案例配图原始 PNG（已不直接引用）
 │   ├── wxgzh.JPG / xhs.JPG   # 公众号 / 小红书二维码
 ├── components/
 │   ├── ui/                   # Reveal / Magnetic / CountUp / OrbitEmblem 等通用件
+│   ├── Backdrop/ ChapterBar/  # 全站背景三层、底部章节进度
 │   ├── Preloader/ Cursor/ Header/ Hero/ About/ Problems/
 │   ├── Capabilities/ Leap/ Work/ Credentials/ Cooperation/ Contact/ Footer/ QrModal/
 ├── content/
@@ -75,7 +78,8 @@ src/
 │   ├── orbitField.ts         # 首屏轨道场引擎
 │   ├── glyphField.ts         # 粒子字形引擎
 │   ├── scroll.ts             # Lenis 顺滑滚动、可嵌套滚动锁
-│   ├── theme.ts              # 墨 / 纸主题：读写、跟随系统、圆形揭示切换
+│   ├── theme.ts              # 夜 / 昼主题：读写、记住选择、圆形揭示切换
+│   ├── tokenField.ts         # 全站 Token 粒子场引擎
 │   └── hooks.ts
 ├── pages/HomePage.tsx        # 章节编排、导航高亮
 ├── index.css                 # 设计令牌与全局样式
@@ -97,7 +101,7 @@ src/
 
 - 保留核心内容，不为了视觉效果改动个人定位
 - 一个母题贯穿全站：轨道、能级、跃迁；不堆砌无关特效
-- 色彩克制：墨、纸、琥珀三色；避免霓虹、蓝紫渐变与赛博感
+- 色彩有语义：青色 = AI，琥珀 = 人的判断与结果；其余只用夜蓝、纸白与灰阶
 - 动效服务叙事，并完整支持「减少动态效果」：关闭开场、顺滑滚动、粒子动画与主题揭示动画
 - 性能：canvas 离屏即暂停、DPR 上限 2；图片全部 WebP；中文字体按 unicode-range 分片按需加载
 

@@ -13,10 +13,10 @@ interface HeaderProps {
 export function OrbitMark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <ellipse cx="12" cy="12" rx="10.5" ry="4.2" stroke="currentColor" strokeWidth="1" transform="rotate(-24 12 12)" />
-      <ellipse cx="12" cy="12" rx="10.5" ry="4.2" stroke="currentColor" strokeWidth="1" opacity="0.5" transform="rotate(36 12 12)" />
-      <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-      <circle cx="21.2" cy="8" r="1.3" fill="currentColor" />
+      <ellipse cx="12" cy="12" rx="10.5" ry="4.2" stroke="var(--ai)" strokeWidth="1" transform="rotate(-24 12 12)" />
+      <ellipse cx="12" cy="12" rx="10.5" ry="4.2" stroke="var(--ai)" strokeWidth="1" opacity="0.45" transform="rotate(36 12 12)" />
+      <circle cx="12" cy="12" r="2.2" fill="var(--hu)" />
+      <circle cx="21.2" cy="8" r="1.3" fill="var(--ai)" />
     </svg>
   )
 }
@@ -24,7 +24,7 @@ export function OrbitMark({ size = 22 }: { size?: number }) {
 /** 主题切换：半实心圆，切换时旋转半圈 */
 function ThemeToggle() {
   const theme = useTheme()
-  const next = theme === 'dark' ? '纸色（浅色）' : '墨色（深色）'
+  const next = theme === 'dark' ? '昼色（浅色）' : '夜色（深色）'
   return (
     <button
       type="button"
@@ -32,7 +32,8 @@ function ThemeToggle() {
         const r = e.currentTarget.getBoundingClientRect()
         toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
       }}
-      className="group grid h-10 w-10 place-items-center rounded-full border border-white/35 transition-colors duration-500 hover:border-white"
+      className="group grid h-10 w-10 place-items-center rounded-[3px] border transition-colors duration-500 hover:border-[var(--ai)] hover:text-[var(--ai)]"
+      style={{ borderColor: 'var(--line-2)', background: 'var(--panel)' }}
       aria-label={`切换到${next}主题`}
       title={`切换到${next}`}
     >
@@ -74,8 +75,11 @@ export default function Header({ active, visible }: HeaderProps) {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-[80] text-white"
-        style={{ mixBlendMode: 'difference' }}
+        className="fixed inset-x-0 top-0 z-[80]"
+        style={{
+          color: 'var(--fg)',
+          background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 70%, transparent)',
+        }}
         initial={{ y: '-100%' }}
         animate={{ y: !visible || (hidden && !open) ? '-100%' : '0%' }}
         transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
@@ -102,13 +106,15 @@ export default function Header({ active, visible }: HeaderProps) {
                   className="group relative flex items-baseline gap-1.5"
                   aria-current={isActive ? 'true' : undefined}
                 >
-                  <span className="font-mono text-[0.62rem] opacity-50">0{i + 1}</span>
+                  <span className="font-mono text-[0.62rem] font-bold" style={{ color: isActive ? 'var(--ai)' : 'var(--faint)' }}>
+                    0{i + 1}
+                  </span>
                   <span className={`transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'}`}>
                     {item.label}
                   </span>
                   <span
-                    className="absolute -bottom-1.5 left-0 right-0 h-px origin-left bg-white transition-transform duration-500"
-                    style={{ transform: `scaleX(${isActive ? 1 : 0})` }}
+                    className="absolute -bottom-1.5 left-0 right-0 h-px origin-left transition-transform duration-500"
+                    style={{ transform: `scaleX(${isActive ? 1 : 0})`, background: 'var(--ai)', boxShadow: '0 0 8px var(--ai)' }}
                   />
                 </a>
               )
@@ -121,11 +127,11 @@ export default function Header({ active, visible }: HeaderProps) {
               href={siteMeta.bookingLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[0.85rem] font-medium text-black transition-transform duration-500 hover:scale-[1.04]"
+              className="pill pill-solid hidden h-10 px-5 text-[0.85rem] sm:inline-flex"
             >
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black opacity-40" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-black" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-40" style={{ background: 'var(--on-accent)' }} />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: 'var(--on-accent)' }} />
               </span>
               预约沟通
             </a>
@@ -140,12 +146,12 @@ export default function Header({ active, visible }: HeaderProps) {
               <span>{open ? '关闭' : '菜单'}</span>
               <span className="relative block h-3 w-6">
                 <span
-                  className="absolute left-0 right-0 h-px bg-white transition-all duration-500"
-                  style={{ top: open ? '50%' : '15%', transform: open ? 'rotate(45deg)' : 'none' }}
+                  className="absolute left-0 right-0 h-px transition-all duration-500"
+                  style={{ top: open ? '50%' : '15%', transform: open ? 'rotate(45deg)' : 'none', background: 'currentColor' }}
                 />
                 <span
-                  className="absolute left-0 right-0 h-px bg-white transition-all duration-500"
-                  style={{ top: open ? '50%' : '85%', transform: open ? 'rotate(-45deg)' : 'none' }}
+                  className="absolute left-0 right-0 h-px transition-all duration-500"
+                  style={{ top: open ? '50%' : '85%', transform: open ? 'rotate(-45deg)' : 'none', background: 'currentColor' }}
                 />
               </span>
             </button>
@@ -158,7 +164,7 @@ export default function Header({ active, visible }: HeaderProps) {
           <motion.div
             id="mobile-menu"
             className="fixed inset-0 z-[75] flex flex-col justify-between pt-24 pb-10"
-            style={{ background: 'var(--bg)', color: 'var(--fg)' }}
+            style={{ background: 'var(--bg-2)', color: 'var(--fg)' }}
             initial={{ clipPath: 'circle(0% at 100% 0%)' }}
             animate={{ clipPath: 'circle(150% at 100% 0%)' }}
             exit={{ clipPath: 'circle(0% at 100% 0%)' }}
@@ -184,7 +190,7 @@ export default function Header({ active, visible }: HeaderProps) {
                     animate={{ y: '0%' }}
                     transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.25 + i * 0.06 }}
                   >
-                    <span className="font-mono text-xs" style={{ color: 'var(--accent)' }}>
+                    <span className="font-mono text-xs font-bold" style={{ color: 'var(--ai)' }}>
                       0{i + 1}
                     </span>
                     <span className="font-serif-cn text-[2.1rem] leading-tight">{item.label}</span>

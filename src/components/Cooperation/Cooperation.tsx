@@ -16,7 +16,7 @@ export default function Cooperation() {
             <SectionLabel index="07" zh="合作方式" en="Work with me" />
             <RevealLines
               lines={['你可以这样', '和我合作']}
-              className="mt-8 font-serif-cn font-semibold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
+              className="mt-8 font-serif-cn font-bold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
             />
             <h2 id="cooperation-title" className="sr-only">
               {cooperationConfig.title}
@@ -32,7 +32,7 @@ export default function Cooperation() {
         <div className="relative mt-14 grid gap-5 md:mt-20 md:grid-cols-3 md:gap-6">
           {/* 跃迁路径：一条向右上方攀升的虚线 */}
           <svg className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" preserveAspectRatio="none" viewBox="0 0 300 100" aria-hidden>
-            <path d="M 0 40 L 100 40 L 100 22 L 200 22 L 200 4 L 300 4" fill="none" stroke="var(--line)" strokeWidth="1" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
+            <path d="M 0 40 L 100 40 L 100 22 L 200 22 L 200 4 L 300 4" fill="none" stroke="var(--ai-line)" strokeWidth="1" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
           </svg>
 
           {cooperationConfig.items.map((item, i) => {
@@ -41,8 +41,7 @@ export default function Cooperation() {
             return (
               <motion.article
                 key={item.title}
-                className={`relative flex flex-col rounded-[1.5rem] border p-7 md:p-8 ${OFFSETS[i]} ${top ? 'coop-top' : ''}`}
-                style={{ borderColor: 'var(--line)', background: 'var(--bg)', color: 'var(--fg)' }}
+                className={`fr flex flex-col p-7 md:p-8 ${OFFSETS[i]} ${top ? 'fr-hu fr-lit' : 'fr-hover'}`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '0px 0px -10% 0px' }}
@@ -52,17 +51,19 @@ export default function Cooperation() {
                 <div className="flex items-start justify-between">
                   <OrbitEmblem level={i + 1} />
                   <div className="text-right">
-                    <p className="eyebrow">能级 0{i + 1}</p>
-                    <p className="mt-1 text-sm" style={{ color: 'var(--accent)' }}>
+                    <p className="eyebrow font-bold" style={{ color: top ? 'var(--hu)' : 'var(--ai)' }}>
+                      能级 0{i + 1}
+                    </p>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--dim)' }}>
                       {item.subtitle}
                     </p>
                   </div>
                 </div>
-                <h3 className="mt-8 font-serif-cn text-[1.55rem] font-semibold leading-[1.35] md:text-[1.75rem]">{item.title}</h3>
+                <h3 className="mt-8 font-serif-cn text-[1.55rem] font-bold leading-[1.35] md:text-[1.75rem]">{item.title}</h3>
                 <p className="mt-4 text-[0.95rem] leading-[1.9]" style={{ color: 'var(--dim)' }}>
                   {item.description}
                 </p>
-                <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--line)' }}>
+                <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--line-2)' }}>
                   <p className="eyebrow">适合</p>
                   <p className="mt-2 text-[0.95rem] leading-[1.8]">{item.suitableFor}</p>
                 </div>
@@ -79,7 +80,7 @@ export default function Cooperation() {
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     onClick={(e) => handleAnchorClick(e, item.buttonLink)}
-                    className={`pill ${top ? 'pill-solid' : 'pill-ghost'} w-full justify-between`}
+                    className={`pill ${top ? 'pill-hu' : 'pill-ghost'} w-full justify-between`}
                   >
                     {item.buttonText}
                     <span aria-hidden>{isExternal ? '↗' : '→'}</span>
@@ -93,13 +94,13 @@ export default function Cooperation() {
         {/* 适合人群 */}
         <div className="mt-24 md:mt-32">
           <FadeIn>
-            <h3 className="font-serif-cn text-[1.5rem] font-semibold md:text-[2rem]">{audienceConfig.title}</h3>
+            <h3 className="font-serif-cn text-[1.5rem] font-bold md:text-[2rem]">{audienceConfig.title}</h3>
           </FadeIn>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: 'var(--line)', background: 'var(--line)' }}>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {audienceConfig.items.map((a, i) => (
-              <div key={a.title} className="p-6 md:p-7" style={{ background: 'var(--bg)' }}>
+              <div key={a.title} className="fr fr-hover p-6 md:p-7">
                 <FadeIn delay={i * 0.07}>
-                  <span className="font-display text-4xl leading-none" style={{ color: 'var(--accent)' }}>
+                  <span className="font-mono text-2xl font-bold leading-none" style={{ color: 'var(--ai)' }}>
                     0{i + 1}
                   </span>
                   <p className="mt-6 font-medium">{a.title}</p>

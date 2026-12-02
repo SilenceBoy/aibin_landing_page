@@ -41,17 +41,17 @@ function Row({
     <>
       <span className="work-fill" aria-hidden />
       <div className="relative grid gap-5 py-9 md:grid-cols-12 md:items-start md:gap-8 md:py-12">
-        <div className="md:hidden overflow-hidden rounded-xl">
+        <div className="fr fr-ai overflow-hidden p-1 md:hidden">
           <img src={IMAGES[cat.image]} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
         </div>
         <span className="font-mono text-xs md:col-span-1 md:pt-3" style={{ color: 'var(--faint)' }}>
           ({String(index + 1).padStart(2, '0')})
         </span>
         <div className="md:col-span-5">
-          <p className="eyebrow normal-case tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
+          <p className="eyebrow font-bold normal-case tracking-[0.16em]" style={{ color: 'var(--ai)' }}>
             {cat.title}
           </p>
-          <h3 className="work-title mt-3 font-serif-cn text-[1.9rem] font-semibold leading-[1.25] md:text-[2.6rem] xl:text-[3rem]">
+          <h3 className="work-title mt-3 font-serif-cn text-[1.9rem] font-bold leading-[1.25] md:text-[2.6rem] xl:text-[3rem]">
             {main.title}
           </h3>
         </div>
@@ -77,7 +77,7 @@ function Row({
         </div>
         <div className="hidden md:col-span-1 md:flex md:justify-end md:pt-2">
           <span
-            className="work-arrow grid h-12 w-12 place-items-center rounded-full border text-lg transition-transform duration-700"
+            className="work-arrow grid h-12 w-12 place-items-center rounded-[3px] border text-lg transition-transform duration-700"
             style={{ borderColor: 'var(--line)' }}
             aria-hidden
           >
@@ -165,7 +165,7 @@ export default function Work({ onOpenQr }: WorkProps) {
             <SectionLabel index="05" zh="成果作品" en="Selected work" />
             <RevealLines
               lines={['我做过的一些', '实践与成果']}
-              className="mt-8 font-serif-cn font-semibold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
+              className="mt-8 font-serif-cn font-bold leading-[1.18] text-[2.2rem] sm:text-[3rem] md:text-[3.8rem] lg:text-[4.4rem]"
             />
             <h2 id="portfolio-title" className="sr-only">
               {portfolioConfig.title}
@@ -193,10 +193,10 @@ export default function Work({ onOpenQr }: WorkProps) {
             {hovered !== null && (
               <motion.div
                 key={hovered}
-                className="absolute left-0 top-0 h-[250px] w-[380px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-2xl"
-                initial={{ clipPath: 'inset(50% 50% 50% 50% round 16px)', opacity: 0.6 }}
-                animate={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
-                exit={{ clipPath: 'inset(50% 50% 50% 50% round 16px)', opacity: 0 }}
+                className="fr fr-ai fr-lit absolute left-0 top-0 h-[250px] w-[380px] -translate-x-1/2 -translate-y-1/2 overflow-hidden p-1.5"
+                initial={{ clipPath: 'inset(50% 50% 50% 50%)', opacity: 0.6 }}
+                animate={{ clipPath: 'inset(-2% -2% -2% -2%)', opacity: 1 }}
+                exit={{ clipPath: 'inset(50% 50% 50% 50%)', opacity: 0 }}
                 transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
               >
                 <motion.img

@@ -76,15 +76,17 @@ interface SectionLabelProps {
   className?: string
 }
 
-/** 章节标签：(01) 关于我 —— ABOUT */
+/** 章节标签（课件页眉的「03  AI 常用术语」）：青色编号 + 中文名 + 英文 */
 export function SectionLabel({ index, zh, en, className }: SectionLabelProps) {
   return (
     <FadeIn className={`flex items-center gap-3 eyebrow ${className ?? ''}`} y={10}>
-      <span style={{ color: 'var(--accent)' }}>({index})</span>
-      <span className="font-sans tracking-[0.2em] normal-case" style={{ color: 'var(--fg)' }}>
+      <span className="font-bold" style={{ color: 'var(--ai)' }}>
+        {index}
+      </span>
+      <span className="normal-case tracking-[0.12em]" style={{ color: 'var(--fg)' }}>
         {zh}
       </span>
-      <span className="h-px w-10" style={{ background: 'var(--line)' }} />
+      <span className="h-px w-8" style={{ background: 'var(--line-2)' }} />
       <span>{en}</span>
     </FadeIn>
   )

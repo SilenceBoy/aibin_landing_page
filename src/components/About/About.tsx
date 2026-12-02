@@ -78,7 +78,7 @@ export default function About() {
               data-c
               style={{
                 opacity: reduced ? 1 : 0.16,
-                color: c.hl ? 'var(--accent)' : undefined,
+                color: c.hl ? 'var(--hu)' : undefined,
                 transition: 'opacity 0.25s linear',
               }}
             >
@@ -92,7 +92,7 @@ export default function About() {
             <p className="eyebrow">What I do</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {introConfig.tags.map((t) => (
-                <span key={t} className="chip">
+                <span key={t} className="chip chip-ai">
                   {t}
                 </span>
               ))}

@@ -32,7 +32,7 @@ export default function Footer({ onOpenQr }: { onOpenQr: (kind: QrKind) => void 
   const wordY = useTransform(scrollYProgress, [0, 1], ['40%', '0%'])
 
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t pt-20 md:pt-28" style={{ borderColor: 'var(--line)' }}>
+    <footer ref={ref} id="footer" className="relative overflow-hidden border-t pt-20 md:pt-28" style={{ borderColor: 'var(--line)' }}>
       <div className="shell grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="font-serif-cn text-2xl">{siteMeta.tagline}。</p>
@@ -94,7 +94,7 @@ export default function Footer({ onOpenQr }: { onOpenQr: (kind: QrKind) => void 
       {/* 巨幅署名 */}
       <div className="pointer-events-none relative h-[25vw] select-none overflow-hidden" aria-hidden>
         <motion.p
-          className="absolute inset-x-0 top-0 text-center font-serif-cn font-semibold leading-[0.9]"
+          className="absolute inset-x-0 top-0 text-center font-serif-cn font-bold leading-[0.9]"
           style={{
             y: reduced ? 0 : wordY,
             fontSize: '29vw',

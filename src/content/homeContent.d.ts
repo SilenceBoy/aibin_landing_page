@@ -12,6 +12,7 @@ export interface HeroConfig {
   title: string
   titleLines: string[]
   subtitle: string
+  journey: { from: string; to: string }
   description: string
   primaryButtonText: string
   primaryButtonLink: string

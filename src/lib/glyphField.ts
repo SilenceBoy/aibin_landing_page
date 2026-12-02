@@ -13,10 +13,10 @@ export interface GlyphFieldOptions {
   theme?: 'dark' | 'light'
 }
 
-/** 三档粒子：主色、强调色、暗色；墨色主题下强调色叠加发光 */
+/** 三档粒子：主色、青色强调、暗色；夜间主题下青色叠加发光 */
 const PALETTES = {
-  dark: { styles: ['rgba(239,233,223,0.86)', 'rgba(240,184,98,0.95)', 'rgba(239,233,223,0.32)'], glow: true },
-  light: { styles: ['rgba(20,17,13,0.84)', 'rgba(168,88,26,0.95)', 'rgba(20,17,13,0.3)'], glow: false },
+  dark: { styles: ['rgba(211,220,242,0.86)', 'rgba(92,200,255,0.95)', 'rgba(211,220,242,0.3)'], glow: true },
+  light: { styles: ['rgba(20,30,60,0.84)', 'rgba(10,111,168,0.95)', 'rgba(20,30,60,0.3)'], glow: false },
 }
 
 const SPRING = 0.052
@@ -137,12 +137,29 @@ export class GlyphField {
       this.x[i] *= sx
       this.y[i] *= sy
     }
+    this.retarget()
+  }
+
+  /** 字体到达后重新采样（中文衬线字体是异步加载的） */
+  resample() {
+    if (!this.ready) return
+    this.retarget()
+  }
+
+  private retarget() {
     this.sampleAll()
     if (this.index >= 0) {
       const t = this.targets[this.index]
       for (let i = 0; i < this.n; i++) {
         this.tx[i] = t[i * 2]
         this.ty[i] = t[i * 2 + 1]
+        this.nx[i] = this.tx[i]
+        this.ny[i] = this.ty[i]
+        this.switchAt[i] = 0
+      }
+      if (this.opts.reduced) {
+        this.x.set(this.tx)
+        this.y.set(this.ty)
       }
     }
     if (this.opts.reduced) this.drawStatic()

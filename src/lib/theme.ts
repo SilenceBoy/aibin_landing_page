@@ -1,27 +1,18 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * 主题：dark = 墨，light = 纸。
- * 首次访问跟随系统；用户点过切换后记住选择。
+ * 主题：dark = 夜（默认，与课件一致），light = 昼。
+ * 用户点过切换后记住选择。
  * index.html 里有一段同步脚本在首帧前写好 data-theme，避免闪烁。
  */
 export type Theme = 'dark' | 'light'
 
 const KEY = 'binge-theme'
-const META_COLOR: Record<Theme, string> = { dark: '#0e0d0b', light: '#f1ece3' }
+const META_COLOR: Record<Theme, string> = { dark: '#070a14', light: '#edf0f7' }
 const listeners = new Set<() => void>()
 
 export function getTheme(): Theme {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
-}
-
-function readStored(): Theme | null {
-  try {
-    const v = window.localStorage.getItem(KEY)
-    return v === 'light' || v === 'dark' ? v : null
-  } catch {
-    return null
-  }
 }
 
 function apply(theme: Theme) {
@@ -67,16 +58,6 @@ export function setTheme(theme: Theme, origin?: { x: number; y: number }) {
 
 export function toggleTheme(origin?: { x: number; y: number }) {
   setTheme(getTheme() === 'dark' ? 'light' : 'dark', origin)
-}
-
-/** 未手动选择时，跟随系统明暗变化 */
-export function initThemeSync() {
-  const mq = window.matchMedia('(prefers-color-scheme: light)')
-  const onChange = (e: MediaQueryListEvent) => {
-    if (!readStored()) apply(e.matches ? 'light' : 'dark')
-  }
-  mq.addEventListener('change', onChange)
-  return () => mq.removeEventListener('change', onChange)
 }
 
 function subscribe(cb: () => void) {

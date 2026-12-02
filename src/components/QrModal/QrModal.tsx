@@ -43,8 +43,8 @@ export default function QrModal({ kind, onClose }: { kind: QrKind | null; onClos
           data-lenis-prevent
         >
           <motion.div
-            className="relative w-full max-w-sm overflow-hidden rounded-[1.5rem] p-7 text-center"
-            style={{ background: 'var(--paper)', color: 'var(--ink)' }}
+            className="fr fr-ai fr-lit relative w-full max-w-sm p-7 text-center"
+            style={{ background: 'var(--bg-2)', color: 'var(--fg)' }}
             initial={{ y: 40, scale: 0.94, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 20, scale: 0.97, opacity: 0 }}
@@ -55,28 +55,28 @@ export default function QrModal({ kind, onClose }: { kind: QrKind | null; onClos
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border text-lg transition-colors hover:bg-black hover:text-white"
-              style={{ borderColor: 'rgb(14 13 11 / 0.15)' }}
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-[3px] border text-lg transition-colors hover:border-[var(--ai)] hover:text-[var(--ai)]"
+              style={{ borderColor: 'var(--line-2)' }}
               aria-label="关闭弹窗"
             >
               ×
             </button>
-            <p className="eyebrow" style={{ color: 'var(--copper)' }}>
+            <p className="eyebrow font-bold" style={{ color: 'var(--ai)' }}>
               {socialConfig[kind].label}
             </p>
-            <h3 id="qr-title" className="mt-2 font-serif-cn text-xl font-semibold">
+            <h3 id="qr-title" className="mt-2 font-serif-cn text-xl font-bold">
               {socialConfig[kind].modalTitle}
             </h3>
-            <p className="mt-1 text-sm" style={{ color: 'rgb(14 13 11 / 0.6)' }}>
+            <p className="mt-1 text-sm" style={{ color: 'var(--dim)' }}>
               「{socialConfig[kind].name}」
             </p>
             <img
               src={IMAGES[kind]}
               alt={`${socialConfig[kind].label}二维码`}
-              className="mx-auto mt-6 max-h-[52vh] rounded-xl border object-contain"
-              style={{ borderColor: 'rgb(14 13 11 / 0.1)' }}
+              className="mx-auto mt-6 max-h-[52vh] border bg-white object-contain p-2"
+              style={{ borderColor: 'var(--line-2)' }}
             />
-            <p className="mt-4 text-xs" style={{ color: 'rgb(14 13 11 / 0.55)' }}>
+            <p className="mt-4 font-mono text-xs tracking-[0.08em]" style={{ color: 'var(--dim)' }}>
               {socialConfig[kind].hint}
             </p>
           </motion.div>

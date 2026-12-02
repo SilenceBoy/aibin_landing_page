@@ -1,7 +1,9 @@
-import { MotionConfig, motion, useScroll } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
 import About from '../components/About/About'
+import Backdrop from '../components/Backdrop/Backdrop'
 import Capabilities from '../components/Capabilities/Capabilities'
+import ChapterBar from '../components/ChapterBar/ChapterBar'
 import Contact from '../components/Contact/Contact'
 import Cooperation from '../components/Cooperation/Cooperation'
 import Credentials from '../components/Credentials/Credentials'
@@ -18,7 +20,6 @@ import { navigationItems } from '../content/homeContent.js'
 import type { QrKind } from '../content/homeContent'
 import { IntroContext, useFinePointer, useReducedMotion } from '../lib/hooks'
 import { initSmoothScroll } from '../lib/scroll'
-import { initThemeSync } from '../lib/theme'
 
 const INTRO_KEY = 'binge-intro-seen'
 const NAV_IDS = navigationItems.map((n) => n.href.slice(1))
@@ -72,10 +73,8 @@ export default function HomePage() {
   const [preloaderMounted, setPreloaderMounted] = useState(playIntro)
   const [qr, setQr] = useState<QrKind | null>(null)
   const active = useSectionWatcher()
-  const { scrollYProgress } = useScroll()
 
   useEffect(() => initSmoothScroll(), [])
-  useEffect(() => initThemeSync(), [])
 
   useEffect(() => {
     // 带锚点打开页面时，等布局稳定后再定位
@@ -105,11 +104,13 @@ export default function HomePage() {
         )}
 
         {fine && !reduced && <Cursor />}
+        <Backdrop />
         <div className="grain" aria-hidden />
-        <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden />
+        <ChapterBar />
 
         <Header active={active} visible={introDone} />
 
+        <div className="page-layer">
         <main>
           <Hero />
           <About />
@@ -122,6 +123,7 @@ export default function HomePage() {
           <Contact onOpenQr={setQr} />
         </main>
         <Footer onOpenQr={setQr} />
+        </div>
 
         <QrModal kind={qr} onClose={closeQr} />
       </IntroContext.Provider>

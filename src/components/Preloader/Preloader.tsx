@@ -1,5 +1,6 @@
 import { animate, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { heroConfig, siteMeta } from '../../content/homeContent.js'
 import { EASE_IN_OUT, EASE_OUT_EXPO } from '../../lib/hooks'
 import { lockScroll } from '../../lib/scroll'
 
@@ -9,8 +10,13 @@ interface PreloaderProps {
 }
 
 const TARGET = 8000
+const BARS = 9
+const CHAPTERS = ['首屏', '关于我', '解决问题', '能力模块', '硬指标', '成果作品', '专业认证', '合作方式', '联系我']
 
-/** 开场：从 0000 数到 8000 小时，然后整块幕布向上掀开 */
+/**
+ * 开场（课件的章节卡）：空心青色数字从 0000 数到 8000，底部章节地图随之点亮；
+ * 结束后横向遮挡条依次向右退开，露出首屏。
+ */
 export default function Preloader({ onExitStart, onDone }: PreloaderProps) {
   const [count, setCount] = useState(0)
   const [leaving, setLeaving] = useState(false)
@@ -31,63 +37,83 @@ export default function Preloader({ onExitStart, onDone }: PreloaderProps) {
         setTimeout(() => {
           setLeaving(true)
           onExitStart()
-        }, 260)
+        }, 300)
       },
     })
     return () => controls.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const digits = String(count).padStart(4, '0').split('')
+  const progress = count / TARGET
+  const digits = String(count).padStart(4, '0')
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[110] flex flex-col justify-between overflow-hidden"
-      style={{ background: 'var(--bg)', color: 'var(--fg)' }}
-      initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      animate={leaving ? { clipPath: 'inset(0% 0% 100% 0%)' } : undefined}
-      transition={{ duration: 1.1, ease: EASE_IN_OUT }}
-      onAnimationComplete={() => {
-        if (leaving) onDone()
-      }}
-      aria-hidden
-    >
-      <div className="shell flex items-center justify-between pt-6 eyebrow">
-        <span>Bin哥 · AI 跃迁</span>
-        <span>Loading the leap</span>
+    <div className="fixed inset-0 z-[110] overflow-hidden" aria-hidden>
+      <div className="cc-bars">
+        {Array.from({ length: BARS }).map((_, i) => (
+          <motion.i
+            key={i}
+            initial={{ scaleX: 1 }}
+            animate={leaving ? { scaleX: 0 } : undefined}
+            transition={{ duration: 0.9, ease: EASE_IN_OUT, delay: 0.25 + i * 0.045 }}
+            onAnimationComplete={() => {
+              if (leaving && i === BARS - 1) onDone()
+            }}
+          />
+        ))}
       </div>
 
       <motion.div
-        className="shell"
-        animate={leaving ? { y: -80, opacity: 0 } : undefined}
-        transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+        className="absolute inset-0 flex flex-col justify-center"
+        animate={leaving ? { opacity: 0, x: -40 } : undefined}
+        transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
       >
-        <div className="flex items-end gap-4 md:gap-8">
-          <div className="font-display leading-[0.8] tracking-[-0.02em] flex" style={{ fontSize: 'clamp(6rem, 24vw, 22rem)' }}>
-            {digits.map((d, i) => (
-              <span key={i} className="inline-block w-[0.5em] text-center tabular-nums">
-                {d}
-              </span>
-            ))}
-            <span style={{ color: 'var(--accent)' }}>+</span>
+        <div className="shell flex flex-col gap-8 md:flex-row md:items-center md:gap-[4vw]">
+          <div className="cc-num font-mono font-semibold leading-[0.8] tabular-nums" style={{ fontSize: 'min(24vw, 34vh)' }}>
+            {digits}
+          </div>
+          <div className="max-w-[40rem]">
+            <p className="eyebrow font-bold" style={{ color: 'var(--ai)' }}>
+              AI 深度研究与实践 · 小时
+            </p>
+            <p className="mt-4 font-serif-cn font-black leading-[1.12]" style={{ fontSize: 'clamp(2rem, 4.6vw, 4.4rem)' }}>
+              {siteMeta.name}的 AI 跃迁
+            </p>
+            <p className="mt-5 text-[0.95rem] leading-[1.7] md:text-lg" style={{ color: 'var(--dim)' }}>
+              <span style={{ color: 'var(--hu)' }}>带走：</span>
+              {heroConfig.title}
+            </p>
           </div>
         </div>
-        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
-          <p className="font-serif-cn text-lg md:text-2xl">
-            小时 · AI 深度研究与实践
-          </p>
-          <p className="eyebrow">
-            {Math.round((count / TARGET) * 100)}%
-          </p>
+
+        {/* 章节地图 */}
+        <div className="shell absolute inset-x-0 bottom-[8vh] flex gap-1.5">
+          {CHAPTERS.map((c, i) => {
+            const f = Math.min(1, Math.max(0, progress * CHAPTERS.length - i))
+            const now = f > 0 && f < 1
+            return (
+              <div key={c} className="flex min-w-0 flex-1 flex-col gap-2.5">
+                <i className="relative block h-[3px] overflow-hidden" style={{ background: 'color-mix(in srgb, var(--line-2) 55%, transparent)' }}>
+                  <span
+                    className="absolute inset-0 origin-left"
+                    style={{
+                      transform: `scaleX(${f})`,
+                      background: now ? 'var(--ai)' : 'color-mix(in srgb, var(--fg) 50%, transparent)',
+                      boxShadow: now ? '0 0 12px var(--ai)' : undefined,
+                    }}
+                  />
+                </i>
+                <span className="hidden font-mono text-[0.7rem] font-bold sm:block" style={{ color: f > 0 ? 'var(--ai)' : 'var(--faint)' }}>
+                  {String(i).padStart(2, '0')}
+                </span>
+                <span className="hidden truncate text-[0.72rem] sm:block" style={{ color: f >= 1 ? 'var(--fg)' : 'var(--faint)' }}>
+                  {c}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </motion.div>
-
-      <div className="relative h-px w-full" style={{ background: 'var(--line)' }}>
-        <div
-          className="absolute inset-y-0 left-0"
-          style={{ width: `${(count / TARGET) * 100}%`, background: 'var(--accent)', boxShadow: '0 0 12px var(--accent)' }}
-        />
-      </div>
-    </motion.div>
+    </div>
   )
 }
